@@ -1,8 +1,8 @@
-title: Altoid0
+title: Tanay Shah
 author: Altoid0
-url: https://Altoid0.github.io # root address of the site
+url: https://altoid0.com # root address of the site
 description: > # description of the site (multiple lines allowed)
-  Student at Cal Poly Pomona with a focus in cybersecurity competitions and research. CCDC, CPTC, CyberPatriot, and Hivestorm, done them all. Powershell is my love language with Python/Java to supplement for real programming.
+  I dabble in security engineering after 8 years of security competitions. Read my security research, projects, and competition experience below.
 
 permalink: /:slug
 
