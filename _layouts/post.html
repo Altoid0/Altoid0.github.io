@@ -1,8 +1,30 @@
 ---
 layout: default
 ---
-
-<a href="{{ "/" | relative_url }}">{{ site.theme_config.back_home_text }}</a>
-<h1 class="post-title">{{ page.title }}</h1>
-{% include date_and_social_share.html %}
-{{ content }}
+<main id="main" class="wrap">
+  <article>
+    <header class="post-head">
+      <a class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All posts</a>
+      <h1>{{ page.title | escape }}</h1>
+      {% include meta.html post=page date=true %}
+    </header>
+    {% capture sections %}{% include contents.html %}{% endcapture %}
+    {% assign sections = sections | strip %}
+    <div class="reading{% if sections != '' %} with-contents{% endif %}">
+      {% if sections != '' %}
+        <nav class="contents" aria-label="On this page">
+          <div class="contents-title">On this page</div>
+          <button type="button" aria-controls="sections" aria-expanded="true" hidden>Contents <span aria-hidden="true">⌄</span></button>
+          <ol id="sections">{{ sections }}</ol>
+        </nav>
+      {% endif %}
+      <div class="prose">
+        {{ content }}
+        <footer>
+          <a class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All posts</a>
+          <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </footer>
+      </div>
+    </div>
+  </article>
+</main>

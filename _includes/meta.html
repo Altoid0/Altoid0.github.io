@@ -1,0 +1,7 @@
+<div class="meta">
+  {% if include.date %}{% include date.html post=include.post %}{% endif %}
+  <span class="kind">{{ include.post.kind | default: 'Blog' | escape }}</span>
+  {% for tag in include.post.tags %}
+    <a class="tag" href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}" aria-label="Posts tagged {{ tag | escape }}">{{ tag | escape }}</a>
+  {% endfor %}
+</div>

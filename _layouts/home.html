@@ -1,45 +1,30 @@
 ---
 layout: default
 ---
-
-<header>
-{% if site.theme_config.show_navbar == true %}
-  {% include horizontal_list.html collection=site.data.home.navbar_entries %}
-  <div class="dashed"></div>
-{% endif %}
-
-  <h1>{{ site.title }}</h1>
-  {% if site.theme_config.show_description == true %}
-    <p>{{ site.description }}</p>
-  {% endif %}
-</header>
-
-{{ content }}
-
-{% if site.theme_config.show_blog == true %}
-  <h2>{{ site.theme_config.home.title_blog }}</h2>
-  {% include post_list.html %}
-{% endif %}
-
-{% if site.theme_config.show_projects == true %}
-  <h2>{{ site.theme_config.home.title_projects }}</h2>
-  {% include card_list.html collection=site.data.home.project_entries %}
-{% endif %}
-
-{% if site.theme_config.show_misc_list == true %}
-  <h2>{{ site.theme_config.home.title_misc_list }}</h2>
-  {% include vertical_list.html collection=site.data.home.misc_entries %}
-{% endif %}
-
-{% if site.theme_config.show_old_projects == true %}
-  <h2>{{ site.theme_config.home.title_old_projects }}</h2>
-  {% include card_list.html collection=site.data.home.old_project_entries %}
-{% endif %}
-
-
-{% if site.theme_config.show_footer == true %}
-  <footer>
-    <div class="dashed"></div>
-    {% include horizontal_list.html collection=site.data.home.footer_entries %}
-  </footer>
-{% endif %}
+<div class="space">
+  <div class="scene" aria-hidden="true" data-halo="{{ '/assets/images/halo.webp' | relative_url }}">
+    <img class="poster" src="{{ '/assets/images/wide-disk.webp' | relative_url }}" alt="" width="1620" height="810" fetchpriority="high">
+  </div>
+  <button type="button" class="motion" aria-label="Pause animation" hidden>
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+      <path class="pause" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/>
+      <path class="play" d="M4 2 14 8 4 14Z"/>
+    </svg>
+  </button>
+</div>
+<main id="main" class="wrap">
+  <h1 class="sr-only">Writing</h1>
+  <div class="filter" hidden>
+    <span role="status"></span>
+    <a href="{{ '/' | relative_url }}">Clear filter <span aria-hidden="true">×</span></a>
+  </div>
+  <ul class="posts">
+    {% for post in site.posts %}
+      <li>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        {% include date.html post=post %}
+        {% include meta.html post=post %}
+      </li>
+    {% endfor %}
+  </ul>
+</main>

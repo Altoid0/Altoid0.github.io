@@ -1,6 +1,6 @@
 ---
-layout: post
+layout: page
 title: About
 ---
 
-I dabble in security engineering after 8 years of security competitions. Read my security research, projects, and competition experience below.
+I’m Tanay Shah. After eight years of security competitions, I write about security engineering, the projects I build, and what I learned competing in CCDC.
