@@ -30,7 +30,7 @@ Add an image with Markdown.
 ![Description](/images/example.png)
 ````
 
-- The date comes from the filename. `kind` defaults to `Blog` and accepts any label, including `Recap` and `Project`.
+- The date comes from the filename. `kind` defaults to `Blog` and accepts any label, including `Event` and `Project`.
 - Reuse tag spelling and capitalization across posts. Each tag opens a shareable filtered index.
 - The template supplies the page title. Start sections with `##` and use `###` for subsections. The contents list uses the heading IDs Kramdown generates.
 - Put unfinished articles in `_drafts` or set `published: false` to keep them out of the public build.

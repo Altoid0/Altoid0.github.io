@@ -1,6 +1,6 @@
 ---
 title: CCDC Nationals — Reigniting the Legacy
-kind: Recap
+kind: Event
 author: Altoid0
 tags: [CCDC, blue team, competitions]
 ---

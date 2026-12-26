@@ -1,6 +1,6 @@
 ---
 title: CCDC Nationals — Passing on the Torch
-kind: Recap
+kind: Event
 author: Altoid0
 tags: [CCDC, competitions, blue team, Windows]
 ---
