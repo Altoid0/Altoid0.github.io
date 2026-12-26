@@ -19,9 +19,9 @@
   <body class="{{ page.layout }}">
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead wrap">
-      <a class="brand" href="{{ '/' | relative_url }}">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
         <img src="{{ '/assets/sunset.svg' | relative_url }}" alt="" width="30" height="30">
-        {{ site.title }}
+        /
       </a>
       <nav aria-label="Main">
         <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
