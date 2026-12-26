@@ -1,37 +1,41 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: "en" }}" class="html" data-theme="{{ site.theme_config.appearance | default: "auto" }}">
-        {%- include head.html -%}
-  <body>
-    <main class="page-content" aria-label="Content">
-      <div class="w">
-        {{ content }}
-        {% if site.theme_config.appearance_toggle %}
-          {% include toggle_theme_button.html %}
-        {% endif %}
-        <div class="credits">
-          {%- if site.theme_config.show_copyright == true -%}
-          &copy;&nbsp;{{ "now" | date: "%Y" }}&nbsp;{{site.author}}
-          &nbsp;
-          •
-          &nbsp;
-          {%- endif -%}
-          {%- if site.soopr -%}
-          Powered by <a href="https://www.soopr.co" target="_blank" rel="noreferrer">Soopr</a>
-          &nbsp;
-          •
-          &nbsp;
-          {%- endif -%}
-          Theme&nbsp; <a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
-        </div>
-      </div>
-    </main>
-
-    {%- if site.soopr -%}
-      {%- if site.soopr.publish_token and jekyll.environment == "production" -%}
-        <script async defer data-soopr-token="{{site.soopr.publish_token}}" src="https://sdk.soopr.co/soopr.js"></script>
-      {%- else -%}
-        <script async defer src="https://sdk.soopr.co/soopr.js"></script>
-      {%- endif -%}
-    {%- endif -%}
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100f10">
+    <meta name="color-scheme" content="dark">
+    {% seo %}
+    {% feed_meta %}
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/sunset.svg' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tools.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/palette.js' | relative_url }}"></script>
+    {% if page.layout == 'home' %}
+      <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
+    {% elsif page.layout == 'post' %}
+      <script defer src="{{ '/assets/js/article.js' | relative_url }}"></script>
+    {% endif %}
+  </head>
+  <body class="{{ page.layout }}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead wrap">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
+        <img src="{{ '/assets/sunset.svg' | relative_url }}" alt="" width="30" height="30">
+        /
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
+        <a href="{{ '/about' | relative_url }}"{% if page.title == 'About' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ '/links' | relative_url }}"{% if page.title == 'Links' %} aria-current="page"{% endif %}>Links</a>
+        <button class="open-search" type="button" aria-label="Search" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" hidden>
+          {% include search-icon.svg %}
+          <kbd>Ctrl K</kbd>
+        </button>
+      </nav>
+    </header>
+    {{ content }}
+    {% include palette.html %}
   </body>
 </html>

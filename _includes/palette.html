@@ -1,0 +1,14 @@
+<dialog class="palette" aria-label="Search the site" data-index="{{ '/search.json' | relative_url }}">
+  <div class="dialog-bar">
+    {% include search-icon.svg %}
+    <input type="text" role="combobox" aria-label="Search posts, tags and pages" placeholder="Search posts, tags and pages" autocomplete="off" spellcheck="false" aria-expanded="true" aria-controls="matches" aria-autocomplete="list" autofocus>
+    <button type="button" class="close-dialog" aria-label="Close search">×</button>
+  </div>
+  <p class="search-status" role="status"></p>
+  <ul id="matches" role="listbox" aria-label="Search results"></ul>
+  <footer aria-hidden="true">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+  </footer>
+</dialog>

@@ -1,0 +1,15 @@
+{% comment %}
+  Read Kramdown's rendered anchors, including duplicate-heading suffixes.
+  Code samples are already escaped. The list works before JavaScript loads.
+{% endcomment %}
+{% assign headings = content | split: '<h' %}
+{% for heading in headings offset:1 %}
+  {% assign level = heading | slice: 0 | plus: 0 %}
+  {% assign opening = heading | split: '>' | first %}
+  {% if level > 0 and level <= 6 and opening contains ' id="' %}
+    {% assign anchor = opening | split: ' id="' | last | split: '"' | first %}
+    {% assign start = opening | append: '>' %}
+    {% assign label = heading | split: '</h' | first | remove_first: start | strip_html | strip %}
+    <li class="level-{{ level }}"><a href="#{{ anchor }}">{{ label }}</a></li>
+  {% endif %}
+{% endfor %}

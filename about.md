@@ -1,6 +1,6 @@
 ---
-layout: post
+layout: page
 title: About
 ---
 
-Student at Cal Poly Pomona with a focus in cybersecurity competitions and research. CCDC, CPTC, CyberPatriot, and Hivestorm, done them all. Powershell is my love language with Python/Java to supplement for real programming.
+I’m Tanay Shah. After eight years of security competitions, I write about security engineering, the projects I build, and what I learned competing.
