@@ -4,7 +4,7 @@ Jekyll builds the writing index, articles, About and Links pages, and Atom feed.
 
 ## Write a post
 
-Create a UTF-8 file in `_posts` named `YYYY-MM-DD-short-slug.md`. Use ASCII letters, digits and hyphens for the slug so Jekyll can include the file in the source viewer. Keep the filename stable after publishing, since it determines the URL.
+Create a UTF-8 file in `_posts` named `YYYY-MM-DD-short-slug.md`. Keep the filename stable after publishing, since it determines the URL.
 
 ````markdown
 ---
@@ -62,7 +62,6 @@ Readers can toggle numbers with the **#** button in the code toolbar. **Copy** p
 ## Reading and search
 
 - Press **Ctrl+K** or **⌘K** or select the magnifying glass. Type a query, move with the arrow keys, and press Enter to open a result. Escape closes the palette. Jekyll builds `search.json` from published content and the browser loads it on first use.
-- **View source** shows the post with its YAML front matter. Jekyll evaluates Liquid expressions when including this file, so prefer plain Markdown for links and images.
 - Hover over a heading or focus its **#** link to copy the section URL. Touch screens show these links by default.
 
 ## Local preview

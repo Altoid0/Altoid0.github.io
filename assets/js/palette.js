@@ -98,7 +98,6 @@
   }
 
   async function open() {
-    document.querySelector("dialog[open]")?.close();
     input.value = "";
     dialog.showModal();
     if (!index) {
@@ -141,11 +140,8 @@
     }
   });
 
-  // Native dialogs handle Escape, focus containment and focus restoration.
-  for (const modal of document.querySelectorAll(".palette, .source")) {
-    modal.querySelector(".close-dialog").addEventListener("click", () => modal.close());
-    modal.addEventListener("click", event => {
-      if (event.target === modal) modal.close();
-    });
-  }
+  dialog.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
 })();

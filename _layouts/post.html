@@ -4,10 +4,7 @@ layout: default
 <main id="main" class="wrap">
   <article>
     <header class="post-head">
-      <div class="article-tools">
-        <a class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All posts</a>
-        <button type="button" class="view-source" aria-haspopup="dialog" hidden><span aria-hidden="true">&lt;/&gt;</span> View source</button>
-      </div>
+      <a class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All posts</a>
       <h1>{{ page.title | escape }}</h1>
       {% include meta.html post=page date=true %}
     </header>
@@ -31,14 +28,4 @@ layout: default
     </div>
   </article>
 </main>
-{% assign filename = page.path | split: '/' | last %}
-{% capture markdown %}{% include_relative {{ filename }} %}{% endcapture %}
-<dialog class="source" aria-label="Markdown source">
-  <div class="dialog-bar">
-    <span class="source-name">{{ filename | escape }}</span>
-    <button type="button" class="copy-source" aria-live="polite">Copy</button>
-    <button type="button" class="close-dialog" aria-label="Close source" autofocus>×</button>
-  </div>
-  <pre tabindex="0"><code>{{ markdown | escape }}</code></pre>
-</dialog>
 <div class="copy-status" role="status"></div>

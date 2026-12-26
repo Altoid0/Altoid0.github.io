@@ -174,13 +174,6 @@ function initSnippet(pre) {
   decorateLines(code, options.dataset.highlight || "", language === "diff" || language === "patch");
 }
 
-const source = document.querySelector(".source");
-const viewSource = document.querySelector(".view-source");
-viewSource.hidden = false;
-viewSource.addEventListener("click", () => source.showModal());
-const copySource = source.querySelector(".copy-source");
-copyButton(copySource, copySource, source.querySelector("code"));
-
 const statusMessage = document.querySelector(".copy-status");
 let hideMessage;
 for (const heading of document.querySelectorAll(".prose :is(h1,h2,h3,h4,h5,h6)[id]")) {
