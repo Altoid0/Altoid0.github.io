@@ -10,6 +10,8 @@
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/sunset.svg' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tools.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/palette.js' | relative_url }}"></script>
     {% if page.layout == 'home' %}
       <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
     {% elsif page.layout == 'post' %}
@@ -27,8 +29,13 @@
         <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
         <a href="{{ '/about' | relative_url }}"{% if page.title == 'About' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/links' | relative_url }}"{% if page.title == 'Links' %} aria-current="page"{% endif %}>Links</a>
+        <button class="open-search" type="button" aria-label="Search" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" hidden>
+          {% include search-icon.svg %}
+          <kbd>Ctrl K</kbd>
+        </button>
       </nav>
     </header>
     {{ content }}
+    {% include palette.html %}
   </body>
 </html>

@@ -8,14 +8,14 @@ tags: [CCDC, competitions, blue team, Windows]
 ## Preamble
 > Please feel free to skip around and read whatever is interesting to you. The following post is a mix of my opinions, observations, and advice to competitors and organizers after competing in CCDC for 2 years and cybersecurity competitions for 7.
 
-![team picture]({{ '/images/24CCDCNats.png' | relative_url }})
+![team picture](/images/24CCDCNats.png)
 I call this one the "Damn We Lost Again Feat. Alex Levinson"
 
 ## Building on success
 Coming off the back of a dark horse CCDC season, we were back for one last face-off. Truth be told, we were happy to have placed 2nd in our previous and first outing at nationals. However, with an abundance of mistakes, there was a lot left on the table. Our biggest takeaway from the 2023 season was that our technical strategy and team composition were largely correct. Given that these are the two biggest topics to address with a new team, all signs pointed to a successful 2024 season.
 
 ## Strategy
-![how to win]({{ '/images/HowToWin.png' | relative_url }})
+![how to win](/images/HowToWin.png)
 ### Mentality
 One of the biggest prerequisites I see in competitions like this is a hyper-competitive mindset. Successful teams and competitors take years and unhealthy addictions to build. Teams only reach the necessary level of dedication when there is a baseline level of conviction paired with a ~~hatred~~ rivalry with some adversary. Find a common enemy, and you'll find or develop the right people.
 ### Team Composition
@@ -46,7 +46,7 @@ Threat Hunter this year was a little different for us. Instead of having someone
 
 ## Tool Development
 ### Concurrency
-If you've read my [previous post]({{ '/23-ccdc-nationals-reigniting-the-legacy' | relative_url }}) about the 2023 season, you'll know that my primary emphasis at the time was developing a system to operate at scale. Given our team composition was largely the same, my goal for the 2024 season was to optimize my workflow in terms of speed. Being fortunate enough to make Nationals as a Freshman allowed me to develop an understanding of the competition's quirks at each stage. WRCCDC tends to have at least one legacy or odd-ball box whereas Nationals is surprisingly clean-cut. Throughout the season I made multiple revisions to my previously garbage `Dovetail.ps1/Run.ps1` dispatcher script in an attempt to make it as fast as our Linux equivalent, [Coordinate](https://sourque.com/projects/coordinate/). As before, the core idea was to have our dispatcher utilize WinRM to fire off small tailored scripts against all boxes to take host inventory, implement hardened configs, and further deploy tools. The primary optimization I had in mind was concurrency (Yes I was using a "dispatcher" that was not concurrent 🤡). I'll share some funny moments and explain my Windows scripts in detail down below, but the most up-to-date and independently maintained version can be found [here](https://github.com/Altoid0/Dovetail).
+If you've read my [previous post](/23-ccdc-nationals-reigniting-the-legacy) about the 2023 season, you'll know that my primary emphasis at the time was developing a system to operate at scale. Given our team composition was largely the same, my goal for the 2024 season was to optimize my workflow in terms of speed. Being fortunate enough to make Nationals as a Freshman allowed me to develop an understanding of the competition's quirks at each stage. WRCCDC tends to have at least one legacy or odd-ball box whereas Nationals is surprisingly clean-cut. Throughout the season I made multiple revisions to my previously garbage `Dovetail.ps1/Run.ps1` dispatcher script in an attempt to make it as fast as our Linux equivalent, [Coordinate](https://sourque.com/projects/coordinate/). As before, the core idea was to have our dispatcher utilize WinRM to fire off small tailored scripts against all boxes to take host inventory, implement hardened configs, and further deploy tools. The primary optimization I had in mind was concurrency (Yes I was using a "dispatcher" that was not concurrent 🤡). I'll share some funny moments and explain my Windows scripts in detail down below, but the most up-to-date and independently maintained version can be found [here](https://github.com/Altoid0/Dovetail).
 ### Theoretical Script Limitations
 There are a couple of limitations with the way Windows script dispatching works, specifically in a CCDC environment. The biggest is the dependency of WinRM. WinRM honestly works way better than I had initially ever expected it to. It is enabled by default on modern Windows Servers and permitted through the firewall. However, in the name of security. Microsoft has made its firewall exclusion only applicable to the local subnet when a machine is configured to run on its "Public" firewall profile. Most of the time, CCDC starts with the firewall off/down. But, given NCCDC was "nice" to us last year and enabled Defender, I was worried about host firewalls also starting up. If we walk in with our first 15-minute plan relying heavily on the success of script deployment then any hiccup can add a significant hurdle to that plan. **It is worth noting that Dovetail.ps1 did work at nationals this year since the firewall was off and most of the Windows boxes were all on the same subnet. However, it's important to weigh the different possible scenarios that may cripple your plan.**
 > Ok so WinRM is largely good. What about just using PsExec?
@@ -82,11 +82,11 @@ I did not include this line with the intention of causing harm or damage to any 
 
 **That said, roll the tape:**
 
-![wininit1]({{ '/images/Wininit1.png' | relative_url }})
+![wininit1](/images/Wininit1.png)
 > Never seen that in my life
-![wininit2]({{ '/images/Wininit2.png' | relative_url }})
+![wininit2](/images/Wininit2.png)
 > \#WorksOnMyMachine
-![wininit3]({{ '/images/Wininit3.png' | relative_url }})
+![wininit3](/images/Wininit3.png)
 > Reminds me of that one J Cole bar: [No Role Modelz](https://genius.com/4476263)
 
 Despite not breaking any written rules I did end up removing it when asked by competition organizers. They're probably writing the rule as you read this. You can Ctrl+F [this](https://github.com/cpp-cyber/blue/commit/c511031b91c21ec365b3ff4532479433a36b6834) commit for "wininit", Github may or may not show all the spaces. Regardless, this was probably the comedic highlight of my 7 years competing. 

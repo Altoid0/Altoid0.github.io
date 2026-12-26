@@ -66,35 +66,140 @@ function initContents(nav) {
   mark();
 }
 
+// Keep the original string on the clipboard, including whitespace and diff markers.
+async function copyText(text, target) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    if (target) {
+      window.getSelection().selectAllChildren(target);
+    } else {
+      window.prompt("Copy this link with Ctrl+C or ⌘C", text);
+    }
+    return false;
+  }
+}
+
+function copyButton(button, label, code) {
+  const text = code.textContent;
+  let reset;
+  button.addEventListener("click", async () => {
+    const copied = await copyText(text, code);
+    clearTimeout(reset);
+    label.textContent = copied ? "Copied!" : "Selected";
+    reset = setTimeout(() => { label.textContent = "Copy"; }, 2000);
+  });
+}
+
+// Rouge tokens can span several lines. Recreate the token ancestry on each
+// line so quotes and comments keep their highlighting across a line break.
+function decorateLines(code, highlights, diff) {
+  const ranges = highlights.split(",").map(value => value.trim().split("-").map(Number));
+  const lines = document.createDocumentFragment();
+  let number = 0, line;
+  const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode;
+    for (const part of text.data.match(/[^\n]*\n|[^\n]+$/g) || []) {
+      if (!line) {
+        line = document.createElement("span");
+        line.className = "code-line";
+        line.dataset.number = ++number;
+        if (ranges.some(([start, end = start]) => number >= start && number <= end)) {
+          line.classList.add("marked");
+        }
+        lines.append(line);
+      }
+      let token = document.createTextNode(part);
+      for (let parent = text.parentElement; parent !== code; parent = parent.parentElement) {
+        const wrapper = parent.cloneNode(false);
+        wrapper.append(token);
+        token = wrapper;
+      }
+      line.append(token);
+      if (part.endsWith("\n")) line = null;
+    }
+  }
+  if (diff) {
+    for (const row of lines.children) {
+      const text = row.textContent;
+      if (/^(diff --git |--- |\+\+\+ |@@)/.test(text)) row.classList.add("context");
+      else if (text.startsWith("+")) row.classList.add("added");
+      else if (text.startsWith("-")) row.classList.add("removed");
+    }
+  }
+  code.replaceChildren(lines);
+}
+
 function initSnippet(pre) {
   const code = pre.querySelector("code") || pre;
-  const language = pre.closest('[class*="language-"]')?.className.match(/language-([\w+-]+)/)?.[1];
+  const options = pre.closest(".highlighter-rouge") || pre;
+  const language = code.closest('[class*="language-"]')?.className.match(/language-([\w+-]+)/)?.[1];
   const names = { javascript: "JavaScript", js: "JavaScript", powershell: "PowerShell",
     typescript: "TypeScript", ts: "TypeScript", html: "HTML", css: "CSS", json: "JSON",
-    plaintext: "Plain text", bash: "Bash", python: "Python", yaml: "YAML", sql: "SQL" };
+    plaintext: "Plain text", bash: "Bash", python: "Python", yaml: "YAML", sql: "SQL",
+    diff: "Diff", patch: "Patch" };
   const box = document.createElement("div");
   box.className = "snippet";
   pre.before(box);
   const bar = document.createElement("div");
   bar.className = "codebar";
   bar.innerHTML = '<span></span><button type="button" aria-live="polite"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button>';
-  bar.firstChild.textContent = names[language] || language || "Code";
+  const name = bar.firstElementChild;
+  name.className = "snippet-name";
+  name.textContent = names[language] || language || "Code";
+  if (options.dataset.file) {
+    const filename = document.createElement("span");
+    filename.className = "filename";
+    filename.textContent = options.dataset.file;
+    name.prepend(filename);
+  }
   box.append(bar, pre);
   const button = bar.querySelector("button");
-  const label = button.lastElementChild;
-  let reset;
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      label.textContent = "Copied!";
-    } catch {
-      const selection = window.getSelection();
-      selection.selectAllChildren(code);
-      label.textContent = "Selected · Ctrl/Cmd+C";
-    }
-    clearTimeout(reset);
-    reset = setTimeout(() => { label.textContent = "Copy"; }, 2300);
+  copyButton(button, button.lastElementChild, code);
+  const numbers = document.createElement("button");
+  numbers.type = "button";
+  numbers.className = "line-toggle";
+  numbers.textContent = "#";
+  numbers.title = "Line numbers";
+  numbers.setAttribute("aria-label", numbers.title);
+  function setNumbering(enabled) {
+    box.classList.toggle("line-numbers", enabled);
+    numbers.setAttribute("aria-pressed", enabled);
+  }
+  setNumbering(options.classList.contains("numbered"));
+  numbers.addEventListener("click", () => setNumbering(!box.classList.contains("line-numbers")));
+  button.before(numbers);
+  decorateLines(code, options.dataset.highlight || "", language === "diff" || language === "patch");
+}
+
+const source = document.querySelector(".source");
+const viewSource = document.querySelector(".view-source");
+viewSource.hidden = false;
+viewSource.addEventListener("click", () => source.showModal());
+const copySource = source.querySelector(".copy-source");
+copyButton(copySource, copySource, source.querySelector("code"));
+
+const statusMessage = document.querySelector(".copy-status");
+let hideMessage;
+for (const heading of document.querySelectorAll(".prose :is(h1,h2,h3,h4,h5,h6)[id]")) {
+  const link = document.createElement("a");
+  link.className = "section-link";
+  link.href = "#" + encodeURIComponent(heading.id);
+  link.setAttribute("aria-label", "Copy link to " + heading.textContent);
+  link.textContent = "#";
+  link.addEventListener("click", async event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const url = new URL(link.href);
+    url.search = "";
+    if (!await copyText(url.href)) return;
+    statusMessage.textContent = "Section link copied";
+    clearTimeout(hideMessage);
+    hideMessage = setTimeout(() => { statusMessage.textContent = ""; }, 2000);
   });
+  heading.append(link);
 }
 
 document.querySelectorAll(".prose pre").forEach(initSnippet);

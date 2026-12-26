@@ -5,7 +5,7 @@ author: Altoid0
 tags: [CCDC, blue team, competitions]
 ---
 
-![team picture]({{ '/images/23CCDCNats.jpg' | relative_url }})
+![team picture](/images/23CCDCNats.jpg)
 Another day another national competition another picture where I looked cooked af. This time around: CCDC[^1]
 
 If you are from the red team or are interested in my thoughts on the red team I recommend you skip to the [bottom](#red-team) of this post. 
@@ -108,7 +108,7 @@ CCDC at the end of the day is a game, and like red team lead David Cowen says "C
 My thought process is that if I can screw with enough people's ego there will eventually be some retaliation, and this is when we can start the real fun. So with that said, I'd like to informally challenge all of our red teamers across all stages of the competition to turn our Windows environment into their personal playground. I want you guys to try and trash it with persistence and beacons and laugh at us. In the meantime, I will be forced to waddle around and look at the scoreboard as I avoid writing injects. 
 
 Until next year fellow red team enjoyers 👋
-![VT This way]({{ '/images/VT.png' | relative_url }})
+![VT This way](/images/VT.png)
 
 ---
 {: data-content="footnotes"}

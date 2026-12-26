@@ -1,0 +1,30 @@
+---
+layout: null
+---
+[
+  {"title":"Writing","kind":"Page","url":{{ '/' | relative_url | jsonify }}}
+  {% for post in site.posts %}
+    ,{
+      "title":{{ post.title | jsonify }},
+      "kind":{{ post.kind | jsonify }},
+      "url":{{ post.url | relative_url | jsonify }},
+      "tags":{{ post.tags | jsonify }},
+      "body":{{ post.content | strip_html | normalize_whitespace | jsonify }}
+    }
+  {% endfor %}
+  {% for item in site.pages %}
+    {% if item.layout == 'page' and item.url != '/404.html' %}
+      ,{
+        "title":{{ item.title | jsonify }},
+        "kind":"Page",
+        "url":{{ item.url | relative_url | jsonify }},
+        "body":{{ item.content | strip_html | normalize_whitespace | jsonify }}
+      }
+    {% endif %}
+  {% endfor %}
+  {% for tag in site.tags %}
+    {% assign label = tag | first %}
+    {% assign query = label | url_encode | prepend: '?tag=' %}
+    ,{"title":{{ label | jsonify }},"kind":"Tag","url":{{ '/' | relative_url | append: query | jsonify }}}
+  {% endfor %}
+]
