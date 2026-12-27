@@ -29,14 +29,20 @@ filterPosts();
 // The still frame is also the entire experience when animation isn't available.
 const space = document.querySelector(".space");
 const scene = space.querySelector(".scene");
-const button = space.querySelector(".motion");
 const scriptBase = document.currentScript.src;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-let playing = !reduced.matches;
+let rendererFailed = false;
 let visible = false;
 let worker;
 let handle = 0;
 let x = 0, y = 0, targetX = 0, targetY = 0, scroll = 0;
+
+function fallback() {
+  worker?.terminate();
+  worker = null;
+  rendererFailed = true;
+  scene.querySelector(".poster").style.opacity = 1;
+}
 
 function startRenderer() {
   const canvas = document.createElement("canvas");
@@ -45,17 +51,11 @@ function startRenderer() {
   halo.src = scene.dataset.halo;
   const surface = canvas.transferControlToOffscreen();
   worker = new Worker(new URL("disk.js", scriptBase));
-  function fallback() {
-    worker?.terminate();
-    worker = null;
-    playing = false;
-    button.hidden = true;
-    scene.querySelector(".poster").style.opacity = 1;
-  }
   worker.onerror = fallback;
   worker.onmessage = async () => {
     try {
       await halo.decode();
+      if (rendererFailed) return;
       scene.prepend(halo, canvas);
       scene.querySelector(".poster").style.opacity = 0;
     } catch {
@@ -79,18 +79,16 @@ function parallax() {
 }
 
 function updateParallax() {
-  if (!handle && playing && visible && !reduced.matches) handle = requestAnimationFrame(parallax);
+  if (!handle && worker && visible && !reduced.matches) handle = requestAnimationFrame(parallax);
 }
 
 function updatePlayback() {
-  const active = playing && visible && !document.hidden;
-  button.classList.toggle("paused", !playing);
-  button.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+  const active = visible && !document.hidden && !reduced.matches && !rendererFailed;
   if (!worker && active) {
     try {
       startRenderer();
     } catch {
-      button.hidden = true;
+      fallback();
       return;
     }
   }
@@ -103,10 +101,7 @@ function updatePlayback() {
 }
 
 if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen) {
-  button.hidden = false;
-  button.addEventListener("click", () => { playing = !playing; updatePlayback(); });
   reduced.addEventListener("change", () => {
-    playing = !reduced.matches;
     if (reduced.matches) scene.style.transform = "";
     updatePlayback();
   });
