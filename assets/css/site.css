@@ -83,23 +83,6 @@ main { padding-bottom: 52px; }
   content: "";
   background: linear-gradient(#07080ae6, #07080a70 13%, transparent 29%, transparent 76%, #100f1091 88%, var(--bg));
 }
-.motion {
-  position: absolute;
-  z-index: 1;
-  bottom: 6%;
-  right: max(var(--gutter), (100% - var(--width)) / 2);
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  color: #f9efe5;
-  background: #100e10ab;
-  border: 1px solid #fff1e52e;
-  border-radius: 50%;
-  backdrop-filter: blur(9px);
-}
-.motion:hover { border-color: var(--accent); color: var(--accent); }
-.motion.paused .pause, .motion:not(.paused) .play { display: none; }
 @media (min-width: 1280px) {
   .scene { mask-image: linear-gradient(90deg, transparent, black 13%, black 87%, transparent); }
   .space::after { background: linear-gradient(#07080af7, #07080a99 11%, transparent 27%, transparent 76%, var(--bg)); }
@@ -110,7 +93,6 @@ main { padding-bottom: 52px; }
 @media (max-width: 690px) {
   .space { height: clamp(290px, 57vw, 360px); }
   .scene { width: 144%; }
-  .motion { bottom: 3%; }
 }
 @media (max-width: 505px) {
   .scene {
@@ -341,7 +323,7 @@ pre code { font: inherit; }
   .tag { font-size: 11px; padding-inline: 5px; }
 }
 @media (pointer: coarse) {
-  .motion, .codebar button, .back { min-height: 44px; min-width: 44px; }
+  .codebar button, .back { min-height: 44px; min-width: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
