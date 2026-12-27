@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#100f10">
     <meta name="color-scheme" content="dark">
-    {% seo %}
+    <title>{% if page.title and page.layout != 'home' %}{{ page.title | escape }} | {% endif %}{{ site.author | escape }}</title>
+    {% seo title=false %}
     {% feed_meta %}
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/sunset.svg' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
